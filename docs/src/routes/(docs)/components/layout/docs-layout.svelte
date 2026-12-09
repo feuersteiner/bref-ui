@@ -4,6 +4,7 @@
 	import type { Snippet } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import SiteHeader from './header.svelte';
+	import SiteFooter from './footer.svelte';
 	import Sidebar from './sidebar.svelte';
 
 	let { children }: { children: Snippet } = $props();
@@ -35,6 +36,7 @@
 	{#if !smallScreen.current}<aside><Sidebar /></aside>{/if}
 	<main id="content" tabindex="-1">{@render children()}</main>
 </div>
+<SiteFooter />
 
 <style>
 	a[href='#content'] {
