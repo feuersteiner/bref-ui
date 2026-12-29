@@ -10,13 +10,13 @@ export default {
 
 <label>
   <Switch name="notifications" bind:checked={enabled}>
-    {#if enabled}<Icon name="dark_mode" />{:else}<Icon name="light_mode" />{/if}
+    {#snippet thumb()}{#if enabled}<Icon name="dark_mode" />{:else}<Icon name="light_mode" />{/if}{/snippet}
+    Notifications
   </Switch>
-  Notifications
 </label>
 \`\`\`
 
-Use a visible label for the native checkbox. Bind checked for state; name, required, disabled and native events retain form semantics. Children are an optional decorative snippet; keep the control accessible independently of its icon. Customize with scoped CSS and existing theme tokens.`,
+Use a visible label for the native checkbox. Bind checked for state; name, required, disabled and native events retain form semantics. Children render as the visible label beside the switch; the optional thumb snippet is decorative content inside the knob (aria-hidden), so keep the control accessible independently of its icon. Customize with scoped CSS and existing theme tokens.`,
 	props: [
 		{
 			name: 'checked',
@@ -35,6 +35,13 @@ Use a visible label for the native checkbox. Bind checked for state; name, requi
 		},
 		{
 			name: 'children',
+			type: 'Snippet',
+			required: false,
+			default: 'Omitted',
+			description: 'Visible label rendered beside the switch.'
+		},
+		{
+			name: 'thumb',
 			type: 'Snippet',
 			required: false,
 			default: 'Omitted',

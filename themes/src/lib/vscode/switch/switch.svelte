@@ -1,12 +1,13 @@
 <script lang="ts">
 	import type { SwitchProps } from 'bref-ui/types';
 
-	let { checked = $bindable(), size = 'medium', children, ...attributes }: SwitchProps = $props();
+	let { checked = $bindable(), size = 'medium', children, thumb, ...attributes }: SwitchProps = $props();
 </script>
 
 <span data-switch data-size={size}>
 	<input {...attributes} bind:checked type="checkbox" role="switch" />
-	<span aria-hidden="true"><span>{@render children?.()}</span></span>
+	<span data-switch-track aria-hidden="true"><span>{@render thumb?.()}</span></span>
+	{#if children}<span>{@render children()}</span>{/if}
 </span>
 
 <style>
@@ -17,8 +18,8 @@
 		position: relative;
 		display: inline-flex;
 		flex-shrink: 0;
-		width: var(--track-width);
-		height: var(--track-height);
+		align-items: center;
+		gap: 0.5rem;
 		border-radius: 9999px;
 		vertical-align: middle;
 	}
@@ -34,14 +35,15 @@
 		cursor: pointer;
 	}
 
-	[data-switch] > span {
+	[data-switch] > [data-switch-track] {
 		--internal-fill: color-mix(in srgb, var(--color-muted, #9d9d9d) 36%, transparent);
 		--internal-border: transparent;
 		box-sizing: border-box;
 		position: relative;
 		container-type: size;
-		width: 100%;
-		height: 100%;
+		flex: none;
+		width: var(--track-width);
+		height: var(--track-height);
 		border: 1px solid var(--internal-border);
 		border-radius: inherit;
 		background: var(--internal-fill);
@@ -51,7 +53,7 @@
 			border-color 120ms ease;
 	}
 
-	[data-switch] > span > span {
+	[data-switch] > [data-switch-track] > span {
 		position: absolute;
 		top: 0;
 		bottom: 0;
@@ -109,12 +111,12 @@
 	}
 
 	@media (forced-colors: active) {
-		[data-switch] > span {
+		[data-switch] > [data-switch-track] {
 			forced-color-adjust: none;
 			border-color: ButtonText;
 			background: Canvas;
 		}
-		[data-switch] > span > span {
+		[data-switch] > [data-switch-track] > span {
 			background-color: ButtonText;
 			color: Canvas;
 		}
@@ -144,8 +146,8 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		[data-switch] > span,
-		[data-switch] > span > span {
+		[data-switch] > [data-switch-track],
+		[data-switch] > [data-switch-track] > span {
 			transition: none;
 		}
 	}
