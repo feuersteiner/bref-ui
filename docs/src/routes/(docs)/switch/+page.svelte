@@ -32,7 +32,7 @@
 <${'/'}script>
 
 <label for="playground-switch">${previewLabel.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('{', '&#123;')}</label>
-<Switch id="playground-switch" size=${JSON.stringify(previewSize)} bind:checked disabled={${previewDisabled}} required={${previewRequired}} aria-invalid={${previewInvalid}} >${withIcon ? '<Icon name="check" />' : ''}</Switch>`);
+<Switch id="playground-switch" size=${JSON.stringify(previewSize)} bind:checked disabled={${previewDisabled}} required={${previewRequired}} aria-invalid={${previewInvalid}} ${withIcon ? '>{#snippet thumb()}<Icon name="check" />{/snippet}' : ' />'}${withIcon ? '</Switch>' : ''}`);
 	const resetPlayground = () => {
 		previewChecked = false;
 		previewSize = 'medium';
@@ -48,9 +48,9 @@
 	<Section {...sections.find((section) => section.id === 'usage')!}>
 		<label>
 			<Switch name="notifications" bind:checked={enabled}>
-				{#if enabled}<Icon name="dark_mode" />{:else}<Icon name="light_mode" />{/if}
+				{#snippet thumb()}{#if enabled}<Icon name="dark_mode" />{:else}<Icon name="light_mode" />{/if}{/snippet}
+				Notifications
 			</Switch>
-			Notifications
 		</label>
 		<p role="status">Notifications {enabled ? 'on' : 'off'}.</p>
 		<ComponentUsage usage={doc.usage} />
@@ -68,7 +68,7 @@
 						required={previewRequired}
 						aria-invalid={previewInvalid}
 					>
-						{#if withIcon}<Icon name="check" />{/if}
+						{#snippet thumb()}{#if withIcon}<Icon name="check" />{/if}{/snippet}
 					</Switch>
 				</div>
 			{/snippet}
@@ -123,7 +123,7 @@
 			</code>
 			for an accessible name. Bind
 			<code>checked</code>
-			as needed. The optional children snippet renders decorative content inside the thumb; keep interactive
+			as needed. Children render as the label beside the switch; the optional thumb snippet renders decorative content inside the knob. Keep interactive
 			elements outside the switch.
 		</p>
 	</Section>

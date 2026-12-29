@@ -8,5 +8,8 @@ export interface SwitchProps extends Omit<
 > {
 	checked?: boolean;
 	size?: BaseSize;
+	/** Visible label rendered beside the switch; also names the control when wrapped in a <label> or referenced. */
 	children?: Snippet;
+	/** Decorative content rendered inside the thumb (aria-hidden). */
+	thumb?: Snippet;
 }

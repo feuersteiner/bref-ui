@@ -1,12 +1,13 @@
 <script lang="ts">
 	import type { SwitchProps } from 'bref-ui/types';
 
-	let { checked = $bindable(), size = 'medium', children, ...attributes }: SwitchProps = $props();
+	let { checked = $bindable(), size = 'medium', children, thumb, ...attributes }: SwitchProps = $props();
 </script>
 
 <span data-switch data-size={size}>
 	<input {...attributes} bind:checked type="checkbox" role="switch" />
-	<span aria-hidden="true"><span>{@render children?.()}</span></span>
+	<span data-switch-track aria-hidden="true"><span>{@render thumb?.()}</span></span>
+	{#if children}<span>{@render children()}</span>{/if}
 </span>
 
 <style>
@@ -17,8 +18,8 @@
 		--inset: 0.25rem;
 		position: relative;
 		display: inline-flex;
-		width: var(--track-width);
-		height: var(--track-height);
+		align-items: center;
+		gap: 0.5rem;
 		vertical-align: middle;
 		font-size: 12px;
 	}
@@ -34,7 +35,7 @@
 		cursor: pointer;
 	}
 
-	[data-switch] > span {
+	[data-switch] > [data-switch-track] {
 		--internal-tint: var(--color-foreground, black);
 		--internal-strength: 48%;
 		--internal-fill: color-mix(
@@ -45,8 +46,9 @@
 		--internal-border: var(--internal-fill);
 		box-sizing: border-box;
 		position: relative;
-		width: 100%;
-		height: 100%;
+		flex: none;
+		width: var(--track-width);
+		height: var(--track-height);
 		border: 1px solid var(--internal-border);
 		border-radius: 999px;
 		background: var(--internal-fill);
@@ -56,7 +58,7 @@
 			border-color 150ms ease;
 	}
 
-	[data-switch] > span > span {
+	[data-switch] > [data-switch-track] > span {
 		position: absolute;
 		top: 50%;
 		left: var(--inset);
@@ -130,21 +132,21 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		[data-switch] > span,
-		[data-switch] > span > span {
+		[data-switch] > [data-switch-track],
+		[data-switch] > [data-switch-track] > span {
 			transition: none;
 		}
 	}
 
 	@media (forced-colors: active) {
-		[data-switch] > span {
+		[data-switch] > [data-switch-track] {
 			border-color: ButtonText;
 			background: Canvas;
 			box-shadow: none;
 			-webkit-backdrop-filter: none;
 			backdrop-filter: none;
 		}
-		[data-switch] > span > span {
+		[data-switch] > [data-switch-track] > span {
 			background: ButtonText;
 			color: Canvas;
 			box-shadow: none;
